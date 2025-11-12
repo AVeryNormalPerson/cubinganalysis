@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cubing Stats Explorer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Cubing Stats Explorer</h1>
+        <p class="subtitle">
+          Drop a <code>.json</code> export from your timer to explore overall performance,
+          averages and session highlights.
+        </p>
+      </header>
+
+      <section id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Upload cube stats JSON">
+        <input id="file-input" type="file" accept="application/json" hidden />
+        <div class="drop-zone__content">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="drop-zone__icon">
+            <path d="M12 3a1 1 0 0 1 .894.553l2 4A1 1 0 0 1 14 9h-1v4a1 1 0 0 1-2 0V9H10a1 1 0 0 1-.894-1.447l2-4A1 1 0 0 1 12 3Zm7 8a1 1 0 0 1 .117 1.993L19 13h-1v5h1a1 1 0 0 1 .117 1.993L19 20H5a1 1 0 0 1-.117-1.993L5 18h1v-5H5a1 1 0 0 1-.117-1.993L5 11h14Z" />
+          </svg>
+          <p><strong>Drag &amp; drop</strong> your JSON file here, or <span class="drop-zone__link">browse</span>.</p>
+          <p class="hint">We only read the file in your browser — nothing is uploaded.</p>
+        </div>
+      </section>
+
+      <section id="error" class="alert" aria-live="polite" hidden></section>
+
+      <section id="stats" class="stats" aria-live="polite" aria-busy="true">
+        <p class="placeholder">Upload a JSON file to see your statistics.</p>
+      </section>
+
+      <section id="details" class="details" hidden>
+        <h2>Session breakdown</h2>
+        <div id="session-table-container" class="table-container"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Built for exploring cube-timer exports. Works entirely offline.
+      </p>
+    </footer>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
